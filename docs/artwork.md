@@ -6,8 +6,8 @@ The tagline is **The boxes are gone. The wobble isn’t.** and the brand backgro
 npm run artwork      # needs Chrome or Playwright's headless Chromium (CHROME_BIN to point elsewhere), and Pillow for the launch images
 ```
 
-- **Logo:** `public/assets/ui/logo.webp`, drawn from `src/ui/logo.ts`. Tiny Tarmac's road-sign slabs, with a chequered flag where the truck usually is, and a plate with the game's name in its own colour. The splash in `index.html` shows it with a loading bar under it; if the shape changes, update its `aspect-ratio`.
-- **App icons:** `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png` and `icon-512.png` in `public/assets/ui/`. The big red truck on a red and white kerb, with the flag on its bed, square and full-bleed, because iOS and Android round the corners themselves.
+- **Logo:** `public/assets/ui/logo.webp`, drawn from `src/ui/logo.ts`. Tiny Tarmac's road-sign slabs, with Nigel, the icon's lorry, where the loaded truck usually is, the chequered flag beside it, and a plate with the game's name in its own colour. The splash in `index.html` shows it with a loading bar under it; if the shape changes, update its `aspect-ratio`.
+- **App icons:** `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png` and `icon-512.png` in `public/assets/ui/`. Nigel, the whole lorry, on a red and white kerb, with the flag up behind the trailer, square and full-bleed, because iOS and Android round the corners themselves.
 - **Artwork:** `brand/artwork.webp` (2400 × 1200), without the logo, for the game's page on games.trovster.com, whose logo covers the left of it. The real game: the second flood on Low Tide, with six trucks posed in it and the big red one in front.
 - **Social card:** `public/assets/img/og-image.jpg` (1200 × 630). The same water, with the logo beside it.
 - **iOS launch images:** `scripts/startup-images.py`. Not committed: the deploy workflow makes them before the build.
