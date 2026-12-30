@@ -13,8 +13,8 @@ export const FLAG = `<path d="${POLE}" stroke="#1d1e23" stroke-width="18" stroke
 /** The app icon: the big red truck with nothing on the back but the flag, up on a kerb, about 260 × 200 from the origin. */
 const CAB = 'M164 160V88q0-14 14-14h36q12 0 18 10l17 31 9 4q8 4 8 13v28z', BED = 'M-2 112h160v36H-2z'
 export const ICON = `
-  <g fill="#fff" stroke="#fff" stroke-width="26" stroke-linejoin="round"><path d="M-6 184h272v26H-6z"/><path d="${CAB}"/><path d="${BED}"/><circle cx="50" cy="157" r="28"/><circle cx="210" cy="157" r="28"/><path transform="translate(44 -16) scale(1.06)" d="${cloth(0, 1, 0, 1)}"/><path d="M8 40l4 80"/></g>
-  <g transform="translate(44 -16) scale(1.06)">${FLAG}</g>
+  <g fill="#fff" stroke="#fff" stroke-width="26" stroke-linejoin="round"><path d="M-6 184h272v26H-6z"/><path d="${CAB}"/><path d="${BED}"/><circle cx="50" cy="157" r="28"/><circle cx="210" cy="157" r="28"/><path transform="translate(44 -16) scale(1.06)" d="${cloth(0, 1, 0, 1)}"/><path d="M27 29L13 118" stroke-linecap="round"/></g>
+  <g transform="translate(44 -16) scale(1.06)">${FLAG.replaceAll(POLE, 'M-30 134L-16 42')}</g>
   <g stroke="#1d1e23" stroke-width="8" stroke-linejoin="round">
     <path fill="#fff" d="M-6 184h272v26H-6z"/><path fill="#d8352c" stroke="none" d="M2 188h42v18H2zM88 188h42v18H88zM174 188h42v18h-42z"/><path fill="none" d="M-6 184h272v26H-6z"/>
     <path fill="#2f3138" d="M4 146h170v16H4z"/><path fill="#df3b30" d="${BED}"/><path stroke-width="6" d="M38 114v32M78 114v32M118 114v32"/>

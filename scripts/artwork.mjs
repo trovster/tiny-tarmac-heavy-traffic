@@ -64,7 +64,7 @@ const server = await createServer({ root: ROOT, logLevel: 'warn', server: { port
 await server.listen()
 const TRACK = 2, FORD = 1
 // Each truck: metres past the middle of the water, metres right of the middle of the road, how far its tail is out, and how far it leans.
-const TRUCKS = [[4, 0.6, 0.1, -0.16], [-5, -4.6, 0.02, 0.05], [-8.5, 4.4, 0.05, -0.08], [-15, 0.2, 0.03, 0.06], [12, -5.4, 0.04, -0.1], [15, 3.6, 0.08, -0.12]]
+const TRUCKS = [[11, 0.4, 0.12, -0.2], [2.5, -5, 0.03, 0.08], [1, 5, 0.06, -0.12], [-7, 0, 0.03, 0.06], [-10, 5.4, 0.04, -0.1], [-9.5, -5.2, 0.05, 0.1]]
 const capture = async (file, format, width, height, logo, view) => {
   await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false })
   await send('Page.navigate', { url: `http://localhost:${server.httpServer.address().port}/` })
@@ -91,7 +91,7 @@ const capture = async (file, format, width, height, logo, view) => {
   })()`)
   await sleep(300); await shot(file, format, 88)
 }
-await capture(join(ROOT, 'brand/artwork.webp'), 'webp', 2400, 1200, false, { aside: 0.25, lower: 1, yaw: 2.6, away: 44 })
-await capture('img/og-image.jpg', 'jpeg', 1200, 630, true, { aside: 0.23, lower: 1, yaw: 2.6, away: 40 })
+await capture(join(ROOT, 'brand/artwork.webp'), 'webp', 2400, 1200, false, { aside: 0.2, lower: 8, yaw: 2.85, away: 46 })
+await capture('img/og-image.jpg', 'jpeg', 1200, 630, true, { aside: 0.27, lower: 8, yaw: 2.85, away: 42 })
 await server.close(); ws.close()
 done()
