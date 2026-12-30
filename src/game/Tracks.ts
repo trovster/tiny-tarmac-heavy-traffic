@@ -38,7 +38,7 @@ export const TRACKS: TrackDef[] = [
   {
     id: 'low-tide', name: 'Low Tide', light: 'sunset', laps: 3, half: 9.4, grip: 1, start: 150,
     corners: [[-240, 84, 30], [240, 84, 25], [240, 28, 25], [96, 28, 42], [24, -60, 40], [-120, -60, 42], [-240, -10, 30]],
-    blocks: ['stacks', 'terrace', 'depot', 'shops'], water: [-420, 112, 420, 230], parks: [[-170, -14, -40, 48]], cobbles: [[4.1, 6.1]], fords: [[0.72, 0.86], [2.3, 2.52]],
+    blocks: ['stacks', 'terrace', 'depot', 'shops'], water: [-420, 102, 420, 230], parks: [[-170, -14, -40, 48]], cobbles: [[4.1, 6.1]], fords: [[0.72, 0.86], [2.3, 2.52]],
   },
   {
     id: 'loose-fillings', name: 'Loose Fillings', light: 'dusk', laps: 3, half: 8.2, grip: 1, start: 135,

@@ -458,15 +458,15 @@ export class TruckModel {
     this.dip += (-push * 0.0026 - this.dip) * ease
     const rough = c.v > 3 ? (c.kerb ? 0.035 : c.cobbled ? 0.018 : 0) : 0, rattle = rough * Math.sin(time * 90)
     // Two wheels come off the ground: the lot leans over on the other two.
-    const up = Math.sign(c.sway) * c.tipping * 0.16, tilt = (o: Group) => { o.rotation.z += (up - o.rotation.z) * ease; o.position.y = Math.abs(Math.sin(o.rotation.z)) * 1.25 }
+    const up = Math.sign(c.sway) * c.tipping * 0.3, tilt = (o: Group) => { o.rotation.z += (up - o.rotation.z) * ease; o.position.y = Math.abs(Math.sin(o.rotation.z)) * 1.25 }
     tilt(this.whole)
-    this.body.rotation.set(-this.dip, 0, c.sway); this.body.position.y = PIVOT + 0.04 + rattle + (c.kerb || c.paved ? 0.05 : 0)
+    this.body.rotation.set(-this.dip, 0, c.sway - this.whole.rotation.z * 0.55); this.body.position.y = PIVOT + 0.04 + rattle + (c.kerb || c.paved ? 0.05 : 0)
     this.spin += c.v * dt / R
     for (const { pivot, steers } of this.wheels) { if (steers) pivot.rotation.y = -c.steer * 0.42; pivot.children[0].rotation.x = this.spin }
     if (this.behind && this.box) {
       this.swing += ((c.sway * 1.1 - this.sway) * 34 - this.swing * 3.2) * Math.min(dt, 0.04); this.sway += this.swing * Math.min(dt, 0.04)
       this.behind.rotation.y = Math.atan2(Math.sin(c.tail - c.yaw), Math.cos(c.tail - c.yaw)); tilt(this.behind)
-      this.box.rotation.z = this.sway; this.box.position.y = PIVOT - rattle
+      this.box.rotation.z = this.sway - this.behind.rotation.z * 0.55; this.box.position.y = PIVOT - rattle
     }
     this.own[3].color.set(c.v < -0.2 ? 0xffffff : c.braking ? 0xff4a3a : 0x7a1d1a)
     for (const f of this.flames) { f.visible = c.boosting; if (c.boosting) f.scale.setScalar(1 + 0.1 * Math.sin(time * 70)) }

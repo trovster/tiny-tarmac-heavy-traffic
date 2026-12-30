@@ -111,7 +111,7 @@ export class City {
       if (track.kerb(i * step, s)) b.band(Math.floor(i / stripe) % 2 ? RED : 0xffffff, this.side(i, i + 1, s * (half - 0.2)), this.side(i, i + 1, s * (half + 1.35)), Y.kerb)
       else b.band(KERBSTONE, this.side(i, i + 1, s * half), this.side(i, i + 1, s * (half + 0.26)), Y.mark + 0.01)
     }
-    // The start: a chequered line, and a box for each car.
+    // The start: a chequered line, and a box for each truck.
     const f = track.at(0), b = ground.at(f.x, f.z); b.offset = undefined
     const box = (colour: number, s: number, d: number, l: number, w: number, y = Y.mark + 0.012) => { const p = track.beside(s, d); b.quad(colour, w, l, p.x, p.z, y, p.yaw) }
     const across = Math.floor((wide - 0.6) / 0.9)
@@ -254,7 +254,7 @@ export class City {
       else (kind === 'terrace' ? terrace : shops)(solid.put({ x: cx, z: cz }, turn), glass.put({ x: cx, z: cz }, turn), kit, long * CELL - 1.6)
     }
     for (const e of ends) { closed(kit, track, e, ends); yield }
-    if (def.water) river(kit, def.water, track)
+    if (def.water) river(kit, def.water, track, x => this.blocked(x, def.water![1], 16))
   }
 
   /** The bits left over between the barriers and the buildings: whatever was there before the race came. */
@@ -461,14 +461,14 @@ function crane(b: Batch, { pick }: Kit) {
   b.box(pick(TINS), 6, 2.4, 2.4, { y: 3.2, z: 12 })
 }
 /** The river wall, boats, and a railing for leaning on. */
-function river(kit: Kit, [x0, z0, x1]: Area, track: Track) {
-  const { solid, rand, pick } = kit, wall = Math.ceil((z0 - CELL / 2) / CELL) * CELL - CELL / 2
+function river(kit: Kit, [x0, z0, x1]: Area, track: Track, taken: (x: number) => boolean) {
+  const { solid, rand, pick } = kit, wall = (Math.floor(z0 / CELL) + 1) * CELL - CELL / 2 // where the first row of water starts
   for (let x = Math.max(x0, -270); x < Math.min(x1, 270); x += 4) {
     const b = solid.at(x, wall)
     b.box(0x9d9384, 4, 0.95, 0.6, { y: -0.65, z: 0.2 })
     if (track.distance(x, wall) > track.edge + 0.8) b.box(0x3b4048, 4, 0.09, 0.09, { y: 1, z: 0 }).box(0x3b4048, 0.1, 1, 0.1, { z: 0 })
   }
-  for (let x = -190; x < 220; x += 96) if (track.distance(x, wall) > track.edge + 5) crane(solid.put({ x, z: wall + 1 }, 0, 0), kit)
+  for (let x = -190; x < 220; x += 96) if (track.distance(x, wall) > track.edge + 5 && !taken(x)) crane(solid.put({ x, z: wall + 1 }, 0, 0), kit)
   for (let x = -230; x < 240; x += 34 + rand() * 26) {
     const b = solid.put({ x, z: wall + 12 + rand() * 12 }, Math.PI / 2 + (rand() - 0.5) * 0.1, -0.6), long = 9 + rand() * 7, hull = pick([0x2f5f74, 0x7a3f4a, 0x3f6b4f, 0xe9e2d2])
     b.prism(hull, [[1.6, -long / 2], [1.6, long * 0.28], [0, long / 2], [-1.6, long * 0.28], [-1.6, -long / 2]].map(([u, v]): [number, number] => [u, v]).reverse(), 1.1, {}, 1.04, 0x9a7550)

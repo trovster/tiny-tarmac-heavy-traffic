@@ -39,7 +39,7 @@ export interface TruckDef {
 export const TRUCKS: TruckDef[] = [
   { id: 'red', name: 'Big Red', note: 'Finally put down all those boxes', colour: 0xdf3b30, number: 1, top: 1, accel: 1, corner: 1, steady: 1, weight: 1, half: 3.75 },
   { id: 'loretta', name: 'Loretta', note: 'All bonnet, and hates a corner', colour: 0x3f7fd0, number: 18, top: 1.045, accel: 1, corner: 0.95, steady: 1.12, weight: 1.1, half: 3.8 },
-  { id: 'ingrid', name: 'Ingrid', note: 'Nippy, tidy, and very, very tall', colour: 0x37b78c, number: 44, top: 0.97, accel: 1.1, corner: 1.06, steady: 0.84, weight: 0.85, half: 2.95 },
+  { id: 'ingrid', name: 'Ingrid', note: 'Nippy, tidy, and very, very tall', colour: 0x37b78c, number: 44, top: 0.97, accel: 1.1, corner: 1.06, steady: 0.88, weight: 0.85, half: 2.95 },
   { id: 'nigel', name: 'Nigel', note: 'Slow to leave, hard to argue with', colour: 0xffc23d, number: 40, top: 1.03, accel: 0.88, corner: 0.98, steady: 1.05, weight: 1.9, half: 2.75, trailer: { hitch: 1.3, axle: 5.6, length: 7.1 } },
 ]
 

@@ -210,7 +210,7 @@ mark { background: var(--yellow); color: var(--ink); padding: 0 .4em; }
   .gauge { bottom: calc(6px + var(--b)); height: 22px; padding: 4px 8px; }
   .garage { padding-right: calc(var(--gap) + var(--r) + 56px); grid-template-columns: 1fr minmax(0, 44vw); gap: 8px 14px; }
   .spec { gap: 7px 10px; padding: 8px 12px; border-top-width: 5px; } .spec h2 { font-size: 26px; }
-  .paints { gap: 5px; } .paints span { height: 40px; }
+  .paints { gap: 5px; margin-top: 6px; } .paints span { height: 40px; }
   .garage .go { min-height: 48px; }
   .setup { gap: 6px; } .keys { display: none; }
   .track { min-height: 86px; border-bottom-width: 4px; }
