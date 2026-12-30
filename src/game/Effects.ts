@@ -1,4 +1,4 @@
-import { AdditiveBlending, BufferAttribute, BufferGeometry, CanvasTexture, Color, DoubleSide, IcosahedronGeometry, InstancedMesh, LineBasicMaterial, LineSegments, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial, PlaneGeometry, Quaternion, Vector3 } from 'three'
+import { AdditiveBlending, BufferAttribute, BufferGeometry, CanvasTexture, Color, CustomBlending, DoubleSide, IcosahedronGeometry, InstancedMesh, LineBasicMaterial, LineSegments, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial, OneFactor, OneMinusDstColorFactor, PlaneGeometry, Quaternion, Vector3 } from 'three'
 import type { Truck } from './Truck'
 
 const m4 = new Matrix4(), q = new Quaternion(), p = new Vector3(), s = new Vector3(), UP = new Vector3(0, 1, 0)
@@ -97,11 +97,22 @@ export function glow(w: number, h: number, colour: number, level: (u: number, v:
   return new MeshBasicMaterial({ map: new CanvasTexture(canvas), color: colour, transparent: true, blending: AdditiveBlending, depthWrite: false })
 }
 
+/** How brightly each truck's beams are drawn, 0 to 1. Light adds up, so trucks side by side share it, and a pack is no brighter than one truck. */
+export const shares = (trucks: readonly { x: number; z: number; yaw: number }[]) => {
+  const ahead = trucks.map(c => [c.x + Math.sin(c.yaw) * 10, c.z + Math.cos(c.yaw) * 10])
+  return ahead.map(([x, z]) => 1 / ahead.reduce((sum, [u, v]) => sum + Math.max(0, 1 - Math.hypot(u - x, v - z) / 14), 0))
+}
 /** Fans of light on the road ahead of each truck. */
 export function headlights(n: number) {
   const beam = (x: number, far: number) => { const spread = 0.05 + far * 0.2, across = Math.abs(x) / spread; return Math.exp(-across * across) }
   const material = glow(128, 256, 0xffdf9e, (u, v) => { const far = 1 - v; return Math.min(1, 0.42 * (beam(u - 0.44 + far * 0.08, far) + beam(u - 0.56 - far * 0.08, far)) * (1 - far) ** 1.5 * Math.min(1, far * 8)) })
   const m = new InstancedMesh(new PlaneGeometry(19, 23).rotateX(-Math.PI / 2).rotateY(Math.PI).translate(0, 0.18, 14.4), material, n)
-  m.frustumCulled = false
-  return Object.assign(m, { place: (trucks: readonly Truck[]) => { trucks.forEach((c, i) => m.setMatrixAt(i, m4.compose(p.set(c.x, 0, c.z), q.setFromAxisAngle(UP, c.yaw), s.setScalar(1)))); m.instanceMatrix.needsUpdate = true } })
+  const tint = new Color()
+  // Adds less to what is already bright, such as the road under a street lamp. The opacity has to go into the colour for that.
+  Object.assign(material, { blending: CustomBlending, blendSrc: OneMinusDstColorFactor, blendDst: OneFactor, premultipliedAlpha: true })
+  m.frustumCulled = false; for (let i = 0; i < n; i++) m.setColorAt(i, tint.set(0xffffff))
+  return Object.assign(m, { place: (trucks: readonly Truck[]) => {
+    shares(trucks).forEach((share, i) => { const c = trucks[i]; m.setColorAt(i, tint.setScalar(share)); m.setMatrixAt(i, m4.compose(p.set(c.x, 0, c.z), q.setFromAxisAngle(UP, c.yaw), s.setScalar(1))) })
+    m.instanceMatrix.needsUpdate = m.instanceColor!.needsUpdate = true
+  } })
 }

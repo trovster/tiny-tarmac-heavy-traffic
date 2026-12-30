@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { after, beforeEach, test } from 'node:test'
 import { modules } from './harness.mjs'
-const { server, result: [{ TRACKS }, { Track, VERGE }, { Truck, TRUCKS, TRUCK }, { Race, MANNERS, RIVALS, starsFor, ordinal }, Storage] } = await modules(['game/Tracks', 'game/Track', 'game/Truck', 'game/Race', 'game/Storage'])
+const { server, result: [{ TRACKS }, { Track, VERGE }, { Truck, TRUCKS, TRUCK }, { Race, MANNERS, RIVALS, starsFor, ordinal }, Storage, { shares }] } = await modules(['game/Tracks', 'game/Track', 'game/Truck', 'game/Race', 'game/Storage', 'game/Effects'])
 after(() => server.close())
 const DT = 1 / 120, tracks = TRACKS.map(def => new Track(def)), GO = { steer: 0, throttle: 1, brake: 0, boost: 0, handbrake: 0 }
 const store = new Map()
@@ -158,4 +158,11 @@ test('a podium opens the next track, bests are kept, and bad data starts fresh',
   assert.ok(saveRace(ids[0], [false, false, false], 5, 99, 24).record)
   assert.deepEqual(loadBest(ids[0]), { stars: [true, false, false], place: 1, time: 80, lap: 24 })
   for (const bad of ['{', '{"stars":3}', '[]', '7']) { store.set('tt-heavy:track:' + ids[0], bad); assert.equal(loadBest(ids[0]), null) }
+})
+
+test('headlights: a truck on its own is at full brightness, and a pack adds up to about one', () => {
+  const at = (x, z) => ({ x, z, yaw: 0 }), total = list => shares(list).reduce((a, b) => a + b, 0)
+  assert.deepEqual(shares([at(0, 0), at(0, 60)]), [1, 1])
+  assert.deepEqual(shares([at(0, 0), at(0, 0)]), [0.5, 0.5])
+  assert.ok(total([at(-3, 0), at(0, 0), at(3, 0)]) < 1.4)
 })
