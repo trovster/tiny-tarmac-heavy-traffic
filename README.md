@@ -1,31 +1,33 @@
-![Tiny Tarmac: Kerb Appeal. Six little sports cars fighting over a corner of a closed city street, with a coral one up on the red and white kerb.](public/assets/img/og-image.jpg)
+![Tiny Tarmac: Heavy Traffic. Six trucks throwing up spray as they charge through a flooded street, with the big red one in front.](public/assets/img/og-image.jpg)
 
-# Tiny Tarmac: Kerb Appeal
+# Tiny Tarmac: Heavy Traffic
 
-> **Park the manners.**
+> **The boxes are gone. The wobble isn’t.**
 
-[![Play Tiny Tarmac: Kerb Appeal](play-the-game.svg)](https://tiny-tarmac-kerb-appeal.games.trovster.com)
+[![Play Tiny Tarmac: Heavy Traffic](play-the-game.svg)](https://tiny-tarmac-heavy-traffic.games.trovster.com)
 <br>
-[Find out more](https://games.trovster.com/tiny-tarmac/kerb-appeal/)
+[Find out more](https://games.trovster.com/tiny-tarmac/heavy-traffic/)
 
-The council has shut the city for the afternoon. Six sports cars, no buses, and red and white kerbs on every corner. Put two wheels on a kerb and it fills your boost, so the tidy way round is not the quick one.
+The big red truck has finally put its boxes down, and gone racing. Six trucks, closed roads, and somebody has left the water running. Go into a corner too fast and two of the wheels come off the ground.
 
-The first of the Tiny Tarmac **Flat Out** games: racing games, set in the same small world as [Tiny Tarmac](https://games.trovster.com/tiny-tarmac/), with no parcels and no red truck.
+One of the Tiny Tarmac **Flat Out** games: racing games, set in the same small world as [Tiny Tarmac](https://games.trovster.com/tiny-tarmac/), with nothing to deliver.
 
 ## How to play
 
-Start at the back, and finish in the top three to open the next track. **Kerbs fill the boost gauge**, and holding Boost empties it. The plain pavement only slows you down. Pull the handbrake while turning and the tail comes round.
+Start at the back, and finish in the top three to open the next track. **Tuck in behind another truck to fill the boost gauge**, and hold Boost to empty it. Red and white kerbs fill it too, but they also lift one side of the truck. The plain pavement only slows you down. Pull the handbrake while turning and the tail comes round.
 
-Choose a track and your rivals, then a car. Each has its own colour and its own number, from 00 to 99. Drag the turntable to turn the car round yourself.
+Trucks lean out of corners, then swing back too far. Throw one from side to side and it goes up on two wheels, which costs grip and speed until it comes down. Cobbles are slippery and never let it settle. Water holds you back, so boost through it.
+
+Choose a track and your rivals, then a truck. Each has its own colour and its own number, from 00 to 99. Drag the turntable to turn the truck round yourself.
 
 | Track | | Laps |
 | --- | --- | --- |
-| 1. High Street | Wide and friendly, in the morning | 3 |
-| 2. Market Day | Two tight left-rights, at midday | 3 |
-| 3. Embankment | Flat out beside the river, then a hairpin, at sunset | 3 |
-| 4. Cobbles | Narrow, twisty and slippery | 3 |
-| 5. Square Mile | Right angles between the towers, in the rain | 2 |
-| 6. Last Orders | A bit of everything, at night | 3 |
+| 1. Ring Road | Wide and friendly, with one flood, in the morning | 3 |
+| 2. Loading Bay | Warehouses, containers and a cobbled yard, at midday | 3 |
+| 3. Low Tide | Flat out along the harbour, through the sea, at sunset | 3 |
+| 4. Loose Fillings | Narrow, and cobbled all the way round, at dusk | 3 |
+| 5. Burst Main | Right angles between the towers and three floods, in the rain | 2 |
+| 6. Night Shift | A bit of everything, at night | 3 |
 
 Each track has three stars, for winning against three kinds of rival. A harder win earns the easier stars as well.
 
@@ -35,12 +37,12 @@ Each track has three stars, for winning against three kinds of rival. A harder w
 | **Pushy** | Quicker, and they'll use a gap |
 | **Rude** | Nearly as quick as you, and they'll make a gap |
 
-| Car | |
+| Truck | |
 | --- | --- |
-| **Duchess** | Good at everything |
-| **Pippin** | Grips and gets away well, but has a lower top speed |
-| **Cheddar** | The fastest, and the worst in corners |
-| **Sloane** | Slow to leave, with boost that lasts longer |
+| **Big Red** | The truck from the delivery games. Good at everything |
+| **Loretta** | An American, all bonnet. The fastest and the steadiest, and the worst in corners |
+| **Ingrid** | A tall European cab. Grips and gets away well, but has the lowest top speed and tips the most |
+| **Nigel** | The whole lorry, trailer and all. Slow to leave, and hard to push about |
 
 | | Keyboard | Touch |
 | --- | --- | --- |
@@ -67,4 +69,4 @@ node tests/play.mjs  # the computer races every track at every difficulty, and p
 
 `?track=5` starts a race straight away, with `&manners=3` to choose the rivals, and `?unlock` opens every track.
 
-`src/game/Tracks.ts` has the tracks: a list of corners, each with a radius. `Track.ts` turns those into a road and finds the quickest line round it. `Car.ts` is the driving, `Driver.ts` the rivals and `Race.ts` the rules, at a fixed 120 steps a second. None of those draw anything. `src/city/City.ts` builds the city round whichever track it is given, a few milliseconds at a time so that the menus stay smooth. `src/cars.ts` makes the cars, each from a handful of curves, and `Showroom.ts` draws the garage. Three.js, TypeScript and Vite; every model and sound is made in code.
+`src/game/Tracks.ts` has the tracks: a list of corners, each with a radius, and where the cobbles and the water are. `Track.ts` turns those into a road and finds the quickest line round it. `Truck.ts` is the driving, the wobble and the trailer, `Driver.ts` the rivals and `Race.ts` the rules, at a fixed 120 steps a second. None of those draw anything. `src/city/City.ts` builds the city round whichever track it is given, a few milliseconds at a time so that the menus stay smooth. `src/trucks.ts` makes the trucks, each from a handful of curves, and `Showroom.ts` draws the garage. Three.js, TypeScript and Vite; every model and sound is made in code.
