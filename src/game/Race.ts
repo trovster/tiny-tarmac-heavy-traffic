@@ -20,7 +20,7 @@ export const RIVALS = [
 const SPARE = { colour: 0x5d6b7d, number: 2 }
 /** How far back a slipstream reaches (m, nose to tail), and how far off to the side it can still be felt. */
 const TOW = { reach: 17, side: 2, speed: 12 }
-const COUNTDOWN = 3.6
+const COUNTDOWN = 3.1
 
 export class Racer {
   readonly name: string
